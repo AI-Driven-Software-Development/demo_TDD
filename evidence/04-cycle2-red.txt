@@ -1,0 +1,61 @@
+
+> test
+> node --test
+
+✔ đặt chồng giờ cùng phòng bị từ chối, lịch cũ còn nguyên (61.422ms)
+✔ hai lịch liền kề được nhận (15.5776ms)
+✔ đặt cùng khung giờ nhưng khác phòng vẫn được nhận (26.2526ms)
+✔ giờ kết thúc nhỏ hơn hoặc bằng giờ bắt đầu bị từ chối (16.5659ms)
+✔ đặt lịch trong quá khứ bị từ chối (14.7815ms)
+✔ đặt lịch đúng thời điểm hiện tại trở đi được nhận (8.3922ms)
+✔ thiếu thông tin đặt phòng bị từ chối (7.0011ms)
+✔ hủy lịch hợp lệ đổi trạng thái sang Đã hủy và mở lại khung giờ để đặt mới (30.8541ms)
+✖ không thể hủy lịch khi đã đến hoặc quá giờ bắt đầu (8.9399ms)
+✖ không thể hủy lịch đã hủy trước đó (22.1286ms)
+✔ hủy lịch không tồn tại trả về 404 (4.3313ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 9
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 356.56
+
+✖ failing tests:
+
+test at tests\booking.test.js:84:1
+✖ không thể hủy lịch khi đã đến hoặc quá giờ bắt đầu (8.9399ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 400
+  
+      at TestContext.<anonymous> (file:///D:/AI%20Driven/session%2011/du-an-mau/tests/booking.test.js:91:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\booking.test.js:102:1
+✖ không thể hủy lịch đã hủy trước đó (22.1286ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 409
+  
+      at TestContext.<anonymous> (file:///D:/AI%20Driven/session%2011/du-an-mau/tests/booking.test.js:111:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 409,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -1,8 +1,9 @@
 import { createApp } from '../src/app.js';
 
 // Mỗi test có máy chủ và dữ liệu riêng, đồng hồ đứng yên ở thời điểm cho trước
-export async function startApp(t, now = '2030-01-15T10:00') {
-  const server = createApp({ now: () => now });
+export async function startApp(t, initialNow = '2030-01-15T10:00') {
+  let currentNow = initialNow;
+  const server = createApp({ now: () => currentNow });
   await new Promise((resolve) => server.listen(0, resolve));
   t.after(() => server.close());
   const base = `http://localhost:${server.address().port}`;
@@ -15,5 +16,6 @@ export async function startApp(t, now = '2030-01-15T10:00') {
       call('POST', '/bookings', { room, date, start, end }),
     cancel: (id) => call('POST', `/bookings/${id}/cancel`),
     list: async () => (await call('GET', '/bookings')).body,
+    setNow: (nextNow) => { currentNow = nextNow; },
   };
 }
