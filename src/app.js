@@ -18,6 +18,15 @@ export function createApp({ now }) {
       let raw = '';
       for await (const chunk of req) raw += chunk;
       const { room, date, start, end } = JSON.parse(raw);
+      if (!room?.trim() || !date || !start || !end) {
+        return send(400, { error: 'Thiếu thông tin đặt phòng' });
+      }
+      if (start >= end) {
+        return send(400, { error: 'Giờ kết thúc phải sau giờ bắt đầu' });
+      }
+      if (`${date}T${start}` < now()) {
+        return send(400, { error: 'Không thể đặt lịch trong quá khứ' });
+      }
       const clash = bookings.some((b) =>
         b.status === 'Đã đặt' && b.room === room && b.date === date &&
         start < b.end && b.start < end);

@@ -1,0 +1,19 @@
+
+> test
+> node --test
+
+✔ đặt chồng giờ cùng phòng bị từ chối, lịch cũ còn nguyên (61.3963ms)
+✔ hai lịch liền kề được nhận (15.2756ms)
+✔ đặt cùng khung giờ nhưng khác phòng vẫn được nhận (27.9741ms)
+✔ giờ kết thúc nhỏ hơn hoặc bằng giờ bắt đầu bị từ chối (13.2466ms)
+✔ đặt lịch trong quá khứ bị từ chối (16.2939ms)
+✔ đặt lịch đúng thời điểm hiện tại trở đi được nhận (8.2484ms)
+✔ thiếu thông tin đặt phòng bị từ chối (7.6003ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 304.4839
