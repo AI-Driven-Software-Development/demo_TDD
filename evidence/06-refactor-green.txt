@@ -1,0 +1,23 @@
+
+> test
+> node --test
+
+✔ đặt chồng giờ cùng phòng bị từ chối, lịch cũ còn nguyên (65.4404ms)
+✔ hai lịch liền kề được nhận (15.2492ms)
+✔ đặt cùng khung giờ nhưng khác phòng vẫn được nhận (28.8003ms)
+✔ giờ kết thúc nhỏ hơn hoặc bằng giờ bắt đầu bị từ chối (15.497ms)
+✔ đặt lịch trong quá khứ bị từ chối (14.8246ms)
+✔ đặt lịch đúng thời điểm hiện tại trở đi được nhận (8.8768ms)
+✔ thiếu thông tin đặt phòng bị từ chối (7.6574ms)
+✔ hủy lịch hợp lệ đổi trạng thái sang Đã hủy và mở lại khung giờ để đặt mới (30.914ms)
+✔ không thể hủy lịch khi đã đến hoặc quá giờ bắt đầu (17.2198ms)
+✔ không thể hủy lịch đã hủy trước đó (14.5553ms)
+✔ hủy lịch không tồn tại trả về 404 (3.8308ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 357.6819

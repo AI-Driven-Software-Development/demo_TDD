@@ -1,5 +1,51 @@
 import http from 'node:http';
 
+const STATUS = {
+  BOOKED: 'Đã đặt',
+  CANCELLED: 'Đã hủy',
+};
+
+async function readJson(req) {
+  let raw = '';
+  for await (const chunk of req) raw += chunk;
+  return JSON.parse(raw);
+}
+
+function validateBooking({ room, date, start, end }, currentTime) {
+  if (!room?.trim() || !date || !start || !end) {
+    return { status: 400, error: 'Thiếu thông tin đặt phòng' };
+  }
+  if (start >= end) {
+    return { status: 400, error: 'Giờ kết thúc phải sau giờ bắt đầu' };
+  }
+  if (`${date}T${start}` < currentTime) {
+    return { status: 400, error: 'Không thể đặt lịch trong quá khứ' };
+  }
+  return null;
+}
+
+function hasTimeConflict(bookings, { room, date, start, end }) {
+  return bookings.some((b) =>
+    b.status === STATUS.BOOKED &&
+    b.room === room &&
+    b.date === date &&
+    start < b.end &&
+    b.start < end);
+}
+
+function validateCancellation(booking, currentTime) {
+  if (!booking) {
+    return { status: 404, error: 'Không tìm thấy lịch' };
+  }
+  if (booking.status === STATUS.CANCELLED) {
+    return { status: 409, error: 'Lịch này đã được hủy trước đó' };
+  }
+  if (`${booking.date}T${booking.start}` <= currentTime) {
+    return { status: 400, error: 'Không thể hủy lịch đã bắt đầu' };
+  }
+  return null;
+}
+
 // now: hàm trả về thời điểm hiện tại, dạng 'YYYY-MM-DDTHH:MM'
 export function createApp({ now }) {
   const bookings = [];
@@ -15,23 +61,14 @@ export function createApp({ now }) {
     }
 
     if (req.method === 'POST' && req.url === '/bookings') {
-      let raw = '';
-      for await (const chunk of req) raw += chunk;
-      const { room, date, start, end } = JSON.parse(raw);
-      if (!room?.trim() || !date || !start || !end) {
-        return send(400, { error: 'Thiếu thông tin đặt phòng' });
+      const payload = await readJson(req);
+      const invalid = validateBooking(payload, now());
+      if (invalid) return send(invalid.status, { error: invalid.error });
+      if (hasTimeConflict(bookings, payload)) {
+        return send(409, { error: 'Phòng đã có lịch trong giờ này' });
       }
-      if (start >= end) {
-        return send(400, { error: 'Giờ kết thúc phải sau giờ bắt đầu' });
-      }
-      if (`${date}T${start}` < now()) {
-        return send(400, { error: 'Không thể đặt lịch trong quá khứ' });
-      }
-      const clash = bookings.some((b) =>
-        b.status === 'Đã đặt' && b.room === room && b.date === date &&
-        start < b.end && b.start < end);
-      if (clash) return send(409, { error: 'Phòng đã có lịch trong giờ này' });
-      const booking = { id: bookings.length + 1, room, date, start, end, status: 'Đã đặt' };
+      const { room, date, start, end } = payload;
+      const booking = { id: bookings.length + 1, room, date, start, end, status: STATUS.BOOKED };
       bookings.push(booking);
       return send(201, booking);
     }
@@ -39,14 +76,9 @@ export function createApp({ now }) {
     const cancel = req.url.match(/^\/bookings\/(\d+)\/cancel$/);
     if (req.method === 'POST' && cancel) {
       const booking = bookings.find((b) => b.id === Number(cancel[1]));
-      if (!booking) return send(404, { error: 'Không tìm thấy lịch' });
-      if (booking.status === 'Đã hủy') {
-        return send(409, { error: 'Lịch này đã được hủy trước đó' });
-      }
-      if (`${booking.date}T${booking.start}` <= now()) {
-        return send(400, { error: 'Không thể hủy lịch đã bắt đầu' });
-      }
-      booking.status = 'Đã hủy';
+      const invalid = validateCancellation(booking, now());
+      if (invalid) return send(invalid.status, { error: invalid.error });
+      booking.status = STATUS.CANCELLED;
       return send(200, booking);
     }
 
