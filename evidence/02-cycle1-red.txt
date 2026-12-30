@@ -1,0 +1,75 @@
+
+> test
+> node --test
+
+✔ đặt chồng giờ cùng phòng bị từ chối, lịch cũ còn nguyên (76.4687ms)
+✔ hai lịch liền kề được nhận (22.1619ms)
+✔ đặt cùng khung giờ nhưng khác phòng vẫn được nhận (14.813ms)
+✖ giờ kết thúc nhỏ hơn hoặc bằng giờ bắt đầu bị từ chối (8.5038ms)
+✖ đặt lịch trong quá khứ bị từ chối (8.959ms)
+✔ đặt lịch đúng thời điểm hiện tại trở đi được nhận (8.5351ms)
+✖ thiếu thông tin đặt phòng bị từ chối (7.9113ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 4
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 304.7968
+
+✖ failing tests:
+
+test at tests\booking.test.js:25:1
+✖ giờ kết thúc nhỏ hơn hoặc bằng giờ bắt đầu bị từ chối (8.5038ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  201 !== 400
+  
+      at TestContext.<anonymous> (file:///D:/AI%20Driven/session%2011/du-an-mau/tests/booking.test.js:28:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\booking.test.js:38:1
+✖ đặt lịch trong quá khứ bị từ chối (8.959ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  201 !== 400
+  
+      at TestContext.<anonymous> (file:///D:/AI%20Driven/session%2011/du-an-mau/tests/booking.test.js:41:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\booking.test.js:57:1
+✖ thiếu thông tin đặt phòng bị từ chối (7.9113ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  201 !== 400
+  
+      at TestContext.<anonymous> (file:///D:/AI%20Driven/session%2011/du-an-mau/tests/booking.test.js:60:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1389:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
